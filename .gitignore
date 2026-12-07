@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Node (only used locally for syntax checks)
+node_modules/
+
+# Real listening data — never commit anyone's exports
+inputs/
+data/
+*.local.json
+input.json
+
+# Generated reports
+reports/
+output/
