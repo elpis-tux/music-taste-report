@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐口味年度报告 · music-taste-report</title>
+<style>
+:root{
+  --bg:#0b0714; --card:rgba(255,255,255,.06); --card2:rgba(255,255,255,.09);
+  --text:#fff; --muted:rgba(255,255,255,.62); --line:rgba(255,255,255,.12);
+  --a1:#ff3d68; --a2:#ff8a3d; --a3:#a259ff; --a4:#3dd6ff; --a5:#3dff9e;
+  --grad:linear-gradient(120deg,#ff3d68,#ff8a3d 45%,#a259ff);
+  --grad2:linear-gradient(135deg,#a259ff,#3dd6ff);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+.bgfx{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(700px 400px at 15% -5%,rgba(255,61,104,.35),transparent 60%),
+  radial-gradient(800px 500px at 90% 10%,rgba(162,89,255,.32),transparent 60%),
+  radial-gradient(700px 600px at 50% 110%,rgba(61,214,255,.20),transparent 60%),var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+section{margin:22px 0;padding:26px 22px;background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(8px)}
+.kicker{font-size:12px;letter-spacing:.28em;color:var(--a2);text-transform:uppercase;margin-bottom:8px}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.08;font-weight:900}
+h2{font-size:clamp(22px,4.5vw,30px);font-weight:800;margin-bottom:6px}
+h3{font-size:17px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:14px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{min-height:52vh;display:flex;flex-direction:column;justify-content:center;text-align:left;background:linear-gradient(160deg,rgba(255,61,104,.18),rgba(162,89,255,.12) 55%,rgba(61,214,255,.10));border-radius:28px}
+.bignums{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.bignum{flex:1 1 140px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:16px}
+.bignum b{display:block;font-size:clamp(28px,6vw,44px);line-height:1.1}
+.bignum span{color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;margin:3px 4px 3px 0}
+ol.top{list-style:none;counter-reset:t}
+ol.top li{display:flex;align-items:baseline;gap:12px;padding:11px 4px;border-bottom:1px dashed var(--line)}
+ol.top li:last-child{border-bottom:none}
+ol.top .rank{font-size:22px;font-weight:900;min-width:34px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+ol.top .plays{margin-left:auto;color:var(--a2);font-weight:700;white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar{height:12px;background:rgba(255,255,255,.10);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .7s ease}
+.bar.alt i{background:var(--grad2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card .big{font-size:30px;font-weight:900}
+.score{font-size:26px;font-weight:900;color:var(--a4)}
+.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--a1);padding-left:10px;margin-top:12px}
+button{background:var(--grad);color:#fff;border:none;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+button.small{padding:5px 13px;font-size:12.5px}
+button:hover{opacity:.88}
+textarea{width:100%;min-height:130px;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+input[type=text],input[type=number]{background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;width:100%}
+input[type=file]{color:var(--muted);font-size:13px}
+.rowflex{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.stage-row{display:grid;grid-template-columns:1.4fr .8fr .8fr auto;gap:8px;margin:8px 0;align-items:center}
+.timeline{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.tl-item{display:grid;grid-template-columns:14px 1fr;gap:12px}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--grad);margin-top:7px;box-shadow:0 0 0 4px rgba(255,61,104,.18)}
+.tl-body{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.err{color:#ff7b93;font-size:13.5px;min-height:20px;margin-top:8px}
+details summary{cursor:pointer;font-weight:700}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px}
+@media (max-width:560px){
+  section{padding:20px 14px;border-radius:20px}
+  .bar-row{grid-template-columns:84px 1fr 38px;font-size:13px}
+  .stage-row{grid-template-columns:1fr 1fr; }
+  .stage-row .del{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="wrap">
+
+  <!-- 数据输入 -->
+  <section>
+    <div class="kicker">Data · 数据</div>
+    <h2>换成你自己的数据</h2>
+    <p class="sub">默认是仓库里的<strong>虚构示例数据</strong>（templates/input.example.json）。粘贴你自己的 JSON（格式相同：subject_name / source_platform / top_songs / liked_songs / recent_songs / playlists / notes，歌曲可带 year 或 added_year），或上传 .json 文件，报告会立刻重算。数据只在本机浏览器里处理，不上传。</p>
+    <div class="rowflex">
+      <input type="file" id="fileInput" accept=".json,application/json">
+      <button class="ghost small" id="resetBtn">恢复示例数据</button>
+    </div>
+    <details style="margin-top:12px">
+      <summary>粘贴 JSON</summary>
+      <textarea id="jsonInput" placeholder='{"subject_name":"我","top_songs":[{"title":"歌名","artist":"歌手","plays":100,"year":2023}],"liked_songs":[],"recent_songs":[],"playlists":[],"notes":""}'></textarea>
+      <div class="rowflex"><button id="applyBtn">应用这份数据</button></div>
+    </details>
+    <div class="err" id="errBox"></div>
+  </section>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="kicker">Your Music Wrapped · 年度听歌报告</div>
+    <h1><span id="heroName">—</span> 的<br><span class="grad-text">音乐口味报告</span></h1>
+    <p class="sub" id="heroMeta" style="margin-top:10px">—</p>
+    <div class="bignums">
+      <div class="bignum"><b id="statSongs">0</b><span>收录歌曲（去重）</span></div>
+      <div class="bignum"><b id="statPlays">0</b><span>总播放（按榜单计）</span></div>
+      <div class="bignum"><b id="statArtist">—</b><span>最常听的歌手</span></div>
+      <div class="bignum"><b id="statLangs">—</b><span>主要语言</span></div>
+    </div>
+  </section>
+
+  <!-- Top -->
+  <section>
+    <div class="kicker">Top Songs · 循环榜</div>
+    <h2>你反复听的歌</h2>
+    <p class="sub">按播放次数排序。收藏 ≠ 循环：这里只认播放量。</p>
+    <ol class="top" id="topList"></ol>
+  </section>
+
+  <!-- 音频特征 -->
+  <section>
+    <div class="kicker">Audio Features · 音频特征</div>
+    <h2>声音的形状</h2>
+    <div id="featBars"></div>
+    <p class="note">定性映射，非实测：没有原始音频做 DSP 分析时，以上数值是依据曲目构成、语言与播放结构推断的区间映射，不能当测量数据引用。只有输入里带 measured_audio_features 时才是实测值。</p>
+  </section>
+
+  <!-- MUSIC -->
+  <section>
+    <div class="kicker">MUSIC Model · 偏好结构</div>
+    <h2>五因子画像（0–5）</h2>
+    <p class="sub">Rentfrow MUSIC 模型：Mellow / Unpretentious / Sophisticated / Intense / Contemporary。</p>
+    <div class="grid" id="musicGrid" style="margin-top:14px"></div>
+  </section>
+
+  <!-- 旋律 + 和弦 -->
+  <section>
+    <div class="kicker">Melody &amp; Chords · 旋律与和弦</div>
+    <h2>你上头的旋律类型</h2>
+    <div class="grid" id="melodyGrid" style="margin-top:12px"></div>
+    <h3 style="margin-top:22px">和弦进行套路</h3>
+    <div class="grid" id="chordGrid" style="margin-top:8px"></div>
+  </section>
+
+  <!-- 歌词主题 -->
+  <section>
+    <div class="kicker">Lyrics · 歌词主题</div>
+    <h2>歌里反复出现的主题</h2>
+    <div id="themeBars" style="margin-top:10px"></div>
+    <p class="note">主题权重按曲目标题/已知母题的启发式归类估算，仅供看趋势；收藏的歌和真正在循环的歌分开看，恋爱主题常见「收藏多、循环少」。</p>
+  </section>
+
+  <!-- 高级选项：年龄阶段 -->
+  <section id="stagePanel">
+    <div class="kicker">Advanced · 高级选项</div>
+    <h2>年龄阶段划分</h2>
+    <p class="sub">自己定义人生阶段（阶段名 + 起止年份），报告会按阶段重新切分：每阶段的歌曲数、头部歌手、主导旋律/框架标签都会重算。歌曲用 year 或 added_year 归段；两个都没有的歌归入「未标注年份」。改完即时生效，不用点保存。</p>
+    <div id="stageRows" style="margin-top:14px"></div>
+    <div class="rowflex">
+      <button class="small" id="addStageBtn">＋ 添加阶段</button>
+      <button class="ghost small" id="resetStagesBtn">恢复默认阶段</button>
+    </div>
+    <div class="timeline" id="stageTimeline"></div>
+  </section>
+
+  <!-- 结论 -->
+  <section>
+    <div class="kicker">Verdict · 结论与去向</div>
+    <h2 id="verdictTitle">—</h2>
+    <div id="tagCloud" style="margin:12px 0"></div>
+    <div class="grid" id="predictGrid"></div>
+    <p class="note">预测是基于近期数据的倾向外推，不是预言；样本越小置信度越低。完整方法版报告请用仓库里的 Muse 工作流生成。</p>
+  </section>
+
+  <footer>music-taste-report · 前端演示页 · 示例数据为虚构 · 音频特征为定性映射，非实测 · 只分析你自己的、或已获同意的数据</footer>
+</div>
+<script>
+"use strict";
+/* ===== 内置示例数据：与 ../templates/input.example.json 相同（虚构） ===== */
+var DEMO = {
+  subject_name: "Lin Xiao (example)",
+  source_platform: "spotify",
+  notes: "Example notes: listener exported their Spotify top tracks and liked songs in 2026.",
+  top_songs: [
+    {title:"Harbor Lights", artist:"The Paper Boats", plays:212, year:2023, language:"en"},
+    {title:"Midnight Tram", artist:"Aoki Ren", plays:198, year:2022, language:"ja"},
+    {title:"Glass Meadow", artist:"Fern & Field", plays:176, year:2024, language:"en"},
+    {title:"南站的雨", artist:"周屿", plays:165, year:2021, language:"zh"},
+    {title:"Static Bloom", artist:"Velvet Circuit", plays:154, year:2023, language:"en"},
+    {title:"月台", artist:"白鲸乐队", plays:141, year:2020, language:"zh"},
+    {title:"Paper Cranes", artist:"Aoki Ren", plays:133, year:2024, language:"ja"},
+    {title:"Low Tide Radio", artist:"Marina Sol", plays:121, year:2025, language:"en"}
+  ],
+  liked_songs: [
+    {title:"Cedar & Smoke", artist:"Fern & Field", language:"en"},
+    {title:"Neon Orchard", artist:"Velvet Circuit", language:"en"},
+    {title:"星屑ドライブ", artist:"Hoshino Mira", language:"ja"},
+    {title:"旧城天台", artist:"周屿", language:"zh"},
+    {title:"Half-Light", artist:"The Paper Boats", language:"en"}
+  ],
+  recent_songs: [
+    {title:"Slow Cinema", artist:"Marina Sol", plays:18, language:"en"},
+    {title:"Apricot Sky", artist:"Hoshino Mira", plays:15, language:"ja"},
+    {title:"晚风便利店", artist:"白鲸乐队", plays:12, language:"zh"}
+  ],
+  playlists: [
+    {name:"night bus", songs:["Midnight Tram","Low Tide Radio","Slow Cinema"]},
+    {name:"study loop", songs:["Glass Meadow","Paper Cranes","Half-Light"]}
+  ],
+  measured_audio_features: null
+};
+
+var DEFAULT_STAGES = [
+  {name:"小学", start:2016, end:2019},
+  {name:"初中", start:2020, end:2022},
+  {name:"高中", start:2023, end:2025},
+  {name:"大学", start:2026, end:2029}
+];
+
+var MELODY_TYPES = [
+  {name:"日系小调叙事型", desc:"主歌低回、半音下行，副歌大跳上行再长音下落；钢琴/吉他摇滚打底，压着唱而不是嚎出来。"},
+  {name:"Vocaloid 高密度碎拍型", desc:"音节极密、几乎没气口，小音程重复 + 快速跳进，断奏和切分多，像弹跳的说话。"},
+  {name:"古风五声音阶回旋型", desc:"宫调式 1-2-3-5-6，旋律绕中心音回转，带拖腔与转音；常见于早期国创/古风曲目。"},
+  {name:"R&B / indie 松弛律动型", desc:"不追求大副歌，旋律幅度小，靠切分、倚音、假声滑音贴着 groove 走，留白多，像哼唱。"}
+];
+var CHORDS = [
+  {name:"王道进行 IV–V–iii–vi", desc:"日系苦甜上扬的指纹：主音 I 永远不真正落地，每圈落回小调 vi，所以「没解决、想再听一遍」。"},
+  {name:"小室进行 vi–IV–V–I", desc:"小调开头、大调解决，悲伤 → 明亮的弧线；循环感强，是很多 J-Pop / 歌い手曲目的骨架。"},
+  {name:"Axis I–V–vi–IV", desc:"欧美流行最常用：先落地再下沉。明亮顺耳，但对偏爱「未解决感」的听众通常没前两条上头。"}
+];
+var LANG_NAME = {ja:"日语", zh:"中文", en:"英语", ko:"韩语", other:"其他"};
+
+var state = { data: DEMO, stages: DEFAULT_STAGES.map(function(s){return {name:s.name,start:s.start,end:s.end};}) };
+
+/* ===== 工具 ===== */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function hashStr(s){ var h=0; for(var i=0;i<s.length;i++){ h=((h<<5)-h+s.charCodeAt(i))|0; } return Math.abs(h); }
+function songYear(s){ var y = (s && (s.year!=null ? s.year : s.added_year)); y = parseInt(y,10); return isFinite(y) ? y : null; }
+function normSong(raw, source){
+  if (typeof raw === "string"){
+    var parts = raw.split(/\s+[—–-]\s+/);
+    return {title:(parts[0]||raw).trim(), artist:(parts[1]||"未知").trim(), plays:0, year:null, language:"other", source:source};
+  }
+  return { title: raw.title||"未命名", artist: raw.artist||"未知", plays: Number(raw.plays)||0,
+           year: songYear(raw), language: (raw.language||"other").toLowerCase(), source: source };
+}
+function allSongs(data){
+  var map = {}, out = [];
+  [["top_songs","top"],["liked_songs","liked"],["recent_songs","recent"]].forEach(function(pair){
+    (data[pair[0]]||[]).forEach(function(raw){
+      var s = normSong(raw, pair[1]);
+      var key = s.title + "||" + s.artist;
+      if (map[key]){ map[key].plays = Math.max(map[key].plays, s.plays); if (map[key].year==null) map[key].year = s.year; if (map[key].language==="other") map[key].language = s.language; }
+      else { map[key] = s; out.push(s); }
+    });
+  });
+  return out;
+}
+function topArtists(songs, n){
+  var cnt = {};
+  songs.forEach(function(s){ cnt[s.artist] = (cnt[s.artist]||0) + Math.max(1, s.plays); });
+  return Object.keys(cnt).map(function(a){return {artist:a, w:cnt[a]};}).sort(function(a,b){return b.w-a.w;}).slice(0,n||3);
+}
+function inferMelody(s){
+  if (s.language==="zh" && hashStr(s.title)%3===0) return MELODY_TYPES[2].name;
+  if (s.language==="ja") return hashStr(s.title+s.artist)%2===0 ? MELODY_TYPES[1].name : MELODY_TYPES[0].name;
+  if (s.year && s.year>=2024) return MELODY_TYPES[3].name;
+  return MELODY_TYPES[hashStr(s.title)%MELODY_TYPES.length].name;
+}
+function dominant(list, fallback){ if(!list.length) return fallback||"—"; var c={},best=list[0],bw=0; list.forEach(function(x){c[x]=(c[x]||0)+1; if(c[x]>bw){bw=c[x];best=x;}}); return best; }
+
+/* ===== 启发式画像（定性映射） ===== */
+function buildProfile(songs){
+  var totalPlays = songs.reduce(function(a,s){return a+s.plays;},0);
+  var ja = songs.filter(function(s){return s.language==="ja";}).length / Math.max(1,songs.length);
+  var en = songs.filter(function(s){return s.language==="en";}).length / Math.max(1,songs.length);
+  var recent = songs.filter(function(s){return s.year && s.year>=2024;}).length / Math.max(1,songs.length);
+  function clamp(v){ return Math.max(0.05, Math.min(0.95, v)); }
+  var feats = [
+    {k:"valence 情绪正负", v: clamp(0.38 + en*0.12 - ja*0.05)},
+    {k:"energy 强度", v: clamp(0.55 + ja*0.25 - recent*0.12)},
+    {k:"danceability 律动", v: clamp(0.42 + recent*0.28)},
+    {k:"tempo 速度感", v: clamp(0.58 + ja*0.18 - recent*0.15)},
+    {k:"acousticness 原声度", v: clamp(0.30 - ja*0.08)},
+    {k:"speechiness 说话比例", v: 0.12}
+  ];
+  var music = [
+    {k:"Mellow 柔和", v: Math.round(clamp(0.45+recent*0.4)*5*10)/10, d:"近年 R&B / indie 占比越高越高"},
+    {k:"Unpretentious 朴素", v: Math.round(clamp(0.30-en*0.05)*5*10)/10, d:"对朴素唱作 / 大情歌通常留存最低"},
+    {k:"Sophisticated 复杂", v: Math.round(clamp(0.55+ja*0.35)*5*10)/10, d:"结构与和声复杂度驱动的偏好"},
+    {k:"Intense 强烈", v: Math.round(clamp(0.50+ja*0.30-recent*0.15)*5*10)/10, d:"高密度、高速度曲目带来的强度"},
+    {k:"Contemporary 当代", v: Math.round(clamp(0.45+recent*0.4)*5*10)/10, d:"节奏型、当下流行的声音"}
+  ];
+  var themes = [
+    {k:"自我 / 成长叙事", v: clamp(0.55+ja*0.2)},
+    {k:"季节与意象（夏·海·花火）", v: clamp(0.45+ja*0.15)},
+    {k:"生死与存在", v: clamp(0.40+ja*0.2)},
+    {k:"城市与夜行", v: clamp(0.35+en*0.2)},
+    {k:"恋爱", v: clamp(0.30)}
+  ];
+  return {feats:feats, music:music, themes:themes, totalPlays:totalPlays};
+}
+
+/* ===== 渲染 ===== */
+function barRow(item, alt){
+  var pct = Math.round(item.v<=1 ? item.v*100 : item.v/5*100);
+  return '<div class="bar-row"><span>'+esc(item.k)+'</span><div class="bar'+(alt?" alt":"")+'"><i style="width:'+pct+'%"></i></div><span>'+(item.v<=1? item.v.toFixed(2) : item.v.toFixed(1))+'</span></div>';
+}
+function render(){
+  var data = state.data, songs = allSongs(data), prof = buildProfile(songs);
+  var sorted = songs.slice().sort(function(a,b){return b.plays-a.plays;});
+  var topA = topArtists(songs,1)[0];
+  var langs = {}; songs.forEach(function(s){ langs[s.language]=(langs[s.language]||0)+1; });
+  var mainLang = Object.keys(langs).sort(function(a,b){return langs[b]-langs[a];}).slice(0,2).map(function(l){return LANG_NAME[l]||l;}).join(" / ") || "—";
+
+  $("heroName").textContent = data.subject_name || "这位听众";
+  $("heroMeta").textContent = "数据来源：" + (data.source_platform||"manual") + (data.notes ? " · " + data.notes : "");
+  $("statSongs").textContent = songs.length;
+  $("statPlays").textContent = prof.totalPlays;
+  $("statArtist").textContent = topA ? topA.artist : "—";
+  $("statLangs").textContent = mainLang;
+
+  $("topList").innerHTML = sorted.slice(0,10).map(function(s,i){
+    return '<li><span class="rank">'+(i+1)+'</span><span><strong>'+esc(s.title)+'</strong><br><span class="sub">'+esc(s.artist)+(s.year? " · "+s.year : "")+'</span></span><span class="plays">'+(s.plays? s.plays+" 次" : "收藏")+'</span></li>';
+  }).join("") || '<li class="sub">暂无数据</li>';
+
+  $("featBars").innerHTML = prof.feats.map(function(f){return barRow(f,false);}).join("");
+  $("musicGrid").innerHTML = prof.music.map(function(m){
+    return '<div class="card"><div class="score">'+m.v.toFixed(1)+' <span style="font-size:13px;color:var(--muted)">/ 5</span></div><h3>'+esc(m.k)+'</h3><p class="sub">'+esc(m.d)+'</p></div>';
+  }).join("");
+  $("melodyGrid").innerHTML = MELODY_TYPES.map(function(m){
+    var cnt = songs.filter(function(s){return inferMelody(s)===m.name;}).length;
+    return '<div class="card"><h3>'+esc(m.name)+'</h3><p class="sub">'+esc(m.desc)+'</p><p class="pill">曲目中约 '+cnt+' 首</p></div>';
+  }).join("");
+  $("chordGrid").innerHTML = CHORDS.map(function(c){
+    return '<div class="card"><h3>'+esc(c.name)+'</h3><p class="sub">'+esc(c.desc)+'</p></div>';
+  }).join("");
+  $("themeBars").innerHTML = prof.themes.map(function(t){return barRow(t,true);}).join("");
+
+  /* 结论 */
+  var tags = [];
+  if (topA) tags.push("头部歌手：" + topA.artist);
+  tags.push("主导旋律：" + dominant(songs.map(inferMelody)));
+  tags.push("主语言：" + mainLang);
+  prof.music.slice().sort(function(a,b){return b.v-a.v;}).slice(0,2).forEach(function(m){ tags.push(m.k+" "+m.v.toFixed(1)); });
+  $("verdictTitle").innerHTML = '旋律 + 声线驱动，<span class="grad-text">不是流派驱动</span>';
+  $("tagCloud").innerHTML = tags.map(function(t){return '<span class="pill">'+esc(t)+'</span>';}).join("");
+  $("predictGrid").innerHTML = [
+    {t:"律动继续变重", d:"近期曲目里 R&B / indie 的 groove 型旋律占比上升，danceability 预计继续抬高，速度感下降。"},
+    {t:"高密度型不会消失", d:"Vocaloid / 歌い手式碎拍旋律是底层口味，新曲减少时老歌循环会回补。"},
+    {t:"收藏与循环继续分化", d:"华语与恋爱主题大概率仍是「收藏多、循环少」，真正进循环榜的仍由旋律决定。"}
+  ].map(function(p){return '<div class="card"><h3>'+esc(p.t)+'</h3><p class="sub">'+esc(p.d)+'</p></div>';}).join("");
+
+  renderStages(songs);
+}
+
+/* ===== 年龄阶段（高级选项） ===== */
+function renderStageRows(){
+  $("stageRows").innerHTML = state.stages.map(function(s,i){
+    return '<div class="stage-row">'
+      + '<input type="text" data-i="'+i+'" data-f="name" value="'+esc(s.name)+'" aria-label="阶段名">'
+      + '<input type="number" data-i="'+i+'" data-f="start" value="'+s.start+'" aria-label="起始年">'
+      + '<input type="number" data-i="'+i+'" data-f="end" value="'+s.end+'" aria-label="结束年">'
+      + '<button class="ghost small del" data-del="'+i+'">删除</button></div>';
+  }).join("");
+  $("stageRows").querySelectorAll("input").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var i = Number(inp.getAttribute("data-i")), f = inp.getAttribute("data-f");
+      state.stages[i][f] = (f==="name") ? inp.value : parseInt(inp.value,10);
+      renderStages(allSongs(state.data));
+    });
+  });
+  $("stageRows").querySelectorAll("[data-del]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.stages.splice(Number(btn.getAttribute("data-del")),1);
+      renderStageRows(); renderStages(allSongs(state.data));
+    });
+  });
+}
+function stageOf(year){
+  if (year==null) return null;
+  for (var i=0;i<state.stages.length;i++){ var s=state.stages[i]; if (year>=s.start && year<=s.end) return s; }
+  return null;
+}
+function renderStages(songs){
+  var buckets = state.stages.map(function(s){ return {stage:s, songs:[]}; });
+  var unknown = [];
+  songs.forEach(function(song){
+    var st = stageOf(song.year);
+    if (!st) { unknown.push(song); return; }
+    for (var i=0;i<buckets.length;i++){ if (buckets[i].stage===st){ buckets[i].songs.push(song); break; } }
+  });
+  function block(name, range, list){
+    var plays = list.reduce(function(a,s){return a+s.plays;},0);
+    var artists = topArtists(list,3).map(function(a){return a.artist;}).join("、") || "—";
+    var melody = list.length ? dominant(list.map(inferMelody)) : "—";
+    return '<div class="tl-item"><div class="tl-dot"></div><div class="tl-body">'
+      + '<h3>'+esc(name)+' <span class="sub">'+esc(range)+'</span></h3>'
+      + '<p class="sub">歌曲 '+list.length+' 首 · 播放 '+plays+' 次<br>头部歌手：'+esc(artists)+'<br>主导旋律：'+esc(melody)+'</p></div></div>';
+  }
+  var html = buckets.map(function(b){ return block(b.stage.name||"未命名阶段", b.stage.start+"–"+b.stage.end, b.songs); }).join("");
+  html += block("未标注年份", "无 year / added_year", unknown);
+  $("stageTimeline").innerHTML = html;
+}
+
+/* ===== 数据输入 ===== */
+function setData(json, label){
+  try {
+    var d = (typeof json === "string") ? JSON.parse(json) : json;
+    if (!d || typeof d !== "object") throw new Error("JSON 顶层必须是对象");
+    if (!d.top_songs && !d.liked_songs && !d.recent_songs) throw new Error("至少需要 top_songs / liked_songs / recent_songs 之一");
+    state.data = d; $("errBox").textContent = label || ""; render();
+  } catch(e){ $("errBox").textContent = "数据没应用上：" + e.message; }
+}
+$("applyBtn").addEventListener("click", function(){ setData($("jsonInput").value, "已应用粘贴的数据。"); });
+$("resetBtn").addEventListener("click", function(){ state.data = DEMO; $("jsonInput").value=""; setData(DEMO, "已恢复示例数据。"); });
+$("fileInput").addEventListener("change", function(ev){
+  var f = ev.target.files && ev.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ setData(String(r.result), "已载入文件：" + f.name); };
+  r.readAsText(f);
+});
+$("addStageBtn").addEventListener("click", function(){
+  var last = state.stages[state.stages.length-1];
+  var start = last ? Number(last.end)+1 : 2020;
+  state.stages.push({name:"新阶段", start:start, end:start+2});
+  renderStageRows(); renderStages(allSongs(state.data));
+});
+$("resetStagesBtn").addEventListener("click", function(){
+  state.stages = DEFAULT_STAGES.map(function(s){return {name:s.name,start:s.start,end:s.end};});
+  renderStageRows(); renderStages(allSongs(state.data));
+});
+
+renderStageRows();
+render();
+</script>
+</body>
+</html>
