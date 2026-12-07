@@ -9,6 +9,7 @@ Thumbs.db
 node_modules/
 
 # Real listening data — never commit anyone's exports
+reference/
 inputs/
 data/
 *.local.json

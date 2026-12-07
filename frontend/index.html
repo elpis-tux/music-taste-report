@@ -1,174 +1,427 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>音乐口味年度报告 · music-taste-report</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>音乐口味报告 · music-taste-report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0b0714; --card:rgba(255,255,255,.06); --card2:rgba(255,255,255,.09);
-  --text:#fff; --muted:rgba(255,255,255,.62); --line:rgba(255,255,255,.12);
-  --a1:#ff3d68; --a2:#ff8a3d; --a3:#a259ff; --a4:#3dd6ff; --a5:#3dff9e;
-  --grad:linear-gradient(120deg,#ff3d68,#ff8a3d 45%,#a259ff);
-  --grad2:linear-gradient(135deg,#a259ff,#3dd6ff);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
-.bgfx{position:fixed;inset:0;z-index:-1;background:
-  radial-gradient(700px 400px at 15% -5%,rgba(255,61,104,.35),transparent 60%),
-  radial-gradient(800px 500px at 90% 10%,rgba(162,89,255,.32),transparent 60%),
-  radial-gradient(700px 600px at 50% 110%,rgba(61,214,255,.20),transparent 60%),var(--bg)}
-.wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
-section{margin:22px 0;padding:26px 22px;background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(8px)}
-.kicker{font-size:12px;letter-spacing:.28em;color:var(--a2);text-transform:uppercase;margin-bottom:8px}
-h1{font-size:clamp(38px,8vw,68px);line-height:1.08;font-weight:900}
-h2{font-size:clamp(22px,4.5vw,30px);font-weight:800;margin-bottom:6px}
-h3{font-size:17px;margin-bottom:4px}
-.sub{color:var(--muted);font-size:14px}
-.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero{min-height:52vh;display:flex;flex-direction:column;justify-content:center;text-align:left;background:linear-gradient(160deg,rgba(255,61,104,.18),rgba(162,89,255,.12) 55%,rgba(61,214,255,.10));border-radius:28px}
-.bignums{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
-.bignum{flex:1 1 140px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:16px}
-.bignum b{display:block;font-size:clamp(28px,6vw,44px);line-height:1.1}
-.bignum span{color:var(--muted);font-size:13px}
-.pill{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;margin:3px 4px 3px 0}
-ol.top{list-style:none;counter-reset:t}
-ol.top li{display:flex;align-items:baseline;gap:12px;padding:11px 4px;border-bottom:1px dashed var(--line)}
-ol.top li:last-child{border-bottom:none}
-ol.top .rank{font-size:22px;font-weight:900;min-width:34px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-ol.top .plays{margin-left:auto;color:var(--a2);font-weight:700;white-space:nowrap}
-.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
-.bar{height:12px;background:rgba(255,255,255,.10);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .7s ease}
-.bar.alt i{background:var(--grad2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.card{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:18px;padding:16px}
-.card .big{font-size:30px;font-weight:900}
-.score{font-size:26px;font-weight:900;color:var(--a4)}
-.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--a1);padding-left:10px;margin-top:12px}
-button{background:var(--grad);color:#fff;border:none;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer}
-button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-button.small{padding:5px 13px;font-size:12.5px}
-button:hover{opacity:.88}
-textarea{width:100%;min-height:130px;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
-input[type=text],input[type=number]{background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;width:100%}
-input[type=file]{color:var(--muted);font-size:13px}
-.rowflex{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.stage-row{display:grid;grid-template-columns:1.4fr .8fr .8fr auto;gap:8px;margin:8px 0;align-items:center}
-.timeline{display:flex;flex-direction:column;gap:12px;margin-top:14px}
-.tl-item{display:grid;grid-template-columns:14px 1fr;gap:12px}
-.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--grad);margin-top:7px;box-shadow:0 0 0 4px rgba(255,61,104,.18)}
-.tl-body{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.err{color:#ff7b93;font-size:13.5px;min-height:20px;margin-top:8px}
-details summary{cursor:pointer;font-weight:700}
-footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px}
-@media (max-width:560px){
-  section{padding:20px 14px;border-radius:20px}
-  .bar-row{grid-template-columns:84px 1fr 38px;font-size:13px}
-  .stage-row{grid-template-columns:1fr 1fr; }
-  .stage-row .del{grid-column:1/-1}
-}
+  :root{
+    --bg:#f6f5f2; --surface:#ffffff; --surface-2:#efede8; --ink:#1c1b19; --muted:#6f6a62; --line:#e3ded4;
+    --red:#c73e3a; --red-soft:#fbeeee; --red-ink:#8f2a27; --red-text:#c73e3a;
+    --jp:#c73e3a; --cn:#2f5d7a; --en:#c98a2e; --kr:#6b7f59;
+    --chip:#f1efe9;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131312; --surface:#1e1e1c; --surface-2:#262624; --ink:#ece9e2; --muted:#a8a29a; --line:#33312d;
+      --red:#e05a55; --red-soft:#2e1f1e; --red-ink:#f0a19d; --red-text:#e79a95;
+      --jp:#e05a55; --cn:#6aa3c2; --en:#e0aa4e; --kr:#9ab380;
+      --chip:#2a2926; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  /* 浅色版：只换颜色 token，版式/字体/内容不变（仓库定版同步） */
+  html[data-palette="light"]{
+    --bg:#FAF6EE; --surface:#FFFFFF; --surface-2:#FDFBF7; --ink:#33302B; --muted:#8A8175; --line:#EAE1D3;
+    --red:#C05A4A; --red-soft:#F8E9E2; --red-ink:#A83E32; --red-text:#A83E32;
+    --jp:#C05A4A; --cn:#7A94A6; --en:#D4B483; --kr:#8A9B6E;
+    --chip:#F3ECDB;
+    --shadow:0 1px 3px rgba(90,70,40,.07),0 8px 24px rgba(90,70,40,.05);
+  }
+  html[data-palette="light"] .future .f-item{background:#F2EAD9;color:#33302B;border:1px solid var(--line)}
+  html[data-palette="light"] .future .f-item .fk{color:#A83E32;opacity:1}
+  html[data-palette="light"] .future .f-item p{opacity:.88}
+  html[data-palette="light"] .emo.dark{background:#23211f;border-color:#23211f}
+  html[data-palette="light"] .stack div[style*="--kr"]{color:#2f3a22}
+  /* 主题切换按钮 */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .theme-toggle{flex:none;min-height:32px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+  .theme-toggle:hover{border-color:var(--red)}
+  .theme-toggle:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul,ol,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:var(--red-text)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}
+
+  /* header */
+  header{padding:36px 0 8px}
+  .kicker{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .kicker::before{content:"";width:28px;height:3px;background:var(--red);border-radius:2px;display:inline-block}
+  h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(32px,6vw,52px);line-height:1.15;letter-spacing:-.01em;margin-top:14px}
+  h1 em{font-style:normal;color:var(--red-text)}
+  .lede{margin-top:14px;font-size:16px;color:var(--muted);max-width:640px;line-height:1.8}
+  .lede strong{color:var(--ink)}
+  .meta-line{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;color:var(--muted)}
+  .pill b{color:var(--ink);margin-left:4px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;box-shadow:var(--shadow)}
+  .stat .num{font-family:"Noto Serif SC",serif;font-size:32px;font-weight:900;line-height:1}
+  .stat .num small{font-size:15px;font-weight:700;color:var(--muted);margin-left:2px}
+  .stat .label{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5}
+  .stat.accent{background:var(--red);border-color:var(--red);color:#fff}
+  .stat.accent .label{color:rgba(255,255,255,.82)}
+  .stat.accent .num small{color:rgba(255,255,255,.75)}
+
+  section{margin-top:44px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .sec-head h2{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:900;line-height:1.3}
+  .sec-head p{font-size:13px;color:var(--muted);text-align:right;max-width:300px}
+
+  /* timeline */
+  .timeline{position:relative;display:flex;flex-direction:column;gap:14px}
+  .stage{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:132px 1fr;gap:20px}
+  .stage-side{border-right:1px dashed var(--line);padding-right:18px}
+  .stage-year{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;line-height:1.2}
+  .stage-phase{margin-top:6px;font-size:13px;font-weight:700;color:var(--red-text)}
+  .stage-age{margin-top:4px;font-size:12px;color:var(--muted)}
+  .stage h3{font-size:17px;font-weight:700;line-height:1.4}
+  .stage-desc{margin-top:8px;font-size:14.5px;color:#3d3a36;color:var(--muted);line-height:1.75}
+  @media (prefers-color-scheme: dark){.stage-desc{color:var(--muted)}}
+  .stage-desc strong{color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;background:var(--chip);border-radius:999px;font-size:12.5px;font-weight:500}
+  .tag.hot{background:var(--red-soft);color:var(--red-ink);font-weight:700}
+  .mini-bar{margin-top:14px}
+  .mini-bar-track{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-2)}
+  .mini-bar-track span{display:block;height:100%}
+  .mini-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:1px}
+
+  /* language chart */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .lang-row{display:grid;grid-template-columns:110px 1fr 150px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .lang-row:last-of-type{border-bottom:none}
+  .lang-year{font-weight:700;font-size:14px;line-height:1.4}
+  .lang-year span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  .stack{display:flex;height:26px;border-radius:8px;overflow:hidden}
+  .stack div{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap;transition:width .8s ease}
+  /* 对比度修复①：金色底不用白字，改深暖棕字（#3d2b07 对金底 ≥4.5:1） */
+  .stack div[style*="--en"]{color:#3d2b07}
+  .lang-detail{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+
+  /* two col */
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+  .top-list li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+  .top-list li:last-child{border-bottom:none}
+  .rank{width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  li.top1 .rank,li.top2 .rank,li.top3 .rank{background:var(--red);color:#fff}
+  .song{font-weight:700;font-size:14.5px;line-height:1.4}
+  .artist{font-size:12.5px;color:var(--muted)}
+  .plays{font-family:"Noto Serif SC",serif;font-weight:900;font-size:16px;white-space:nowrap}
+  .plays small{font-family:"Noto Sans SC",sans-serif;font-size:11px;color:var(--muted);font-weight:400}
+  .bar-under{height:4px;background:var(--surface-2);border-radius:99px;margin-top:5px;overflow:hidden}
+  .bar-under i{display:block;height:100%;background:var(--red);border-radius:99px}
+
+  .resident{display:flex;flex-direction:column;gap:10px}
+  .res-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border-radius:12px;padding:12px 14px}
+  .res-item .avatar{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:16px;flex:none}
+  .res-item b{font-size:14.5px}
+  .res-item p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+  .note-box{margin-top:14px;background:var(--red-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.75;color:var(--ink)}
+  .note-box b{color:var(--red-ink)}
+
+  /* voice */
+  .voice{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+  .voice-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .voice-card .when{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--red-text)}
+  .voice-card h3{font-size:16px;margin-top:6px;line-height:1.45}
+  .voice-card p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .arrow{display:flex;align-items:center;color:var(--muted);font-size:18px}
+
+  /* emotion */
+  .emotion{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .emo{border-radius:16px;padding:20px;border:1px solid var(--line)}
+  .emo.dark{background:#23211f;color:#ece9e2;border-color:#23211f}
+  @media (prefers-color-scheme: dark){.emo.dark{background:#0f0f0e;border-color:var(--line)}}
+  .emo.light{background:var(--surface);box-shadow:var(--shadow)}
+  .emo h3{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:900}
+  .emo p{font-size:13.5px;line-height:1.75;margin-top:8px;opacity:.85}
+  .emo ul{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+  .emo li{font-size:13.5px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.08);line-height:1.5}
+  .emo.light li{background:var(--surface-2)}
+
+  .behavior{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .b-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .b-item .big{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900}
+  .b-item p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+
+  /* melody deep-dive */
+  .melody-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mel-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .mel-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .mel-kicker{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--red-text)}
+  .mel-status{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+  .mel-status.live{background:var(--red-soft);color:var(--red-ink)}
+  .mel-card h3{font-size:17.5px;font-weight:700;line-height:1.45;margin-top:8px}
+  .mel-rep{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.7}
+  .mel-rep b{color:var(--ink)}
+  .mel-feats{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .mel-feats li{display:flex;gap:10px;font-size:13.5px;line-height:1.7}
+  .mel-feats li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--red);margin-top:9px}
+  .mel-feats b{color:var(--ink)}
+  .verdict{margin-top:14px;background:var(--red-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.8}
+  .verdict b{color:var(--red-ink)}
+  .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .spec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .spec .k{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--red-text)}
+  .spec .v{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:900;line-height:1.35;margin-top:6px}
+  .spec p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .avoid{display:flex;flex-wrap:wrap;gap:8px}
+  .avoid span{display:inline-flex;align-items:center;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;color:var(--muted)}
+  .avoid span::before{content:"✕";color:var(--red-text);font-weight:700;margin-right:6px;font-size:12px}
+
+  /* deep methods */
+  .feat-row{display:grid;grid-template-columns:118px 1fr 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+  .feat-row:last-child{border-bottom:none}
+  .feat-name{font-weight:700;font-size:14px;line-height:1.4}
+  .feat-name span{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+  .meter{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:5px}
+  .meter i{display:block;height:100%;background:var(--red);border-radius:99px}
+  .meter.alt i{background:var(--ink)}
+  .meter-lab{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .feat-note{font-size:12.5px;color:var(--muted);line-height:1.65;grid-column:2/4;margin-top:-4px}
+  .score-row{display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .score-row:last-child{border-bottom:none}
+  .score-row .sn{font-size:13.5px;font-weight:700}
+  .score-row .sn span{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+  .score-row .sv{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;text-align:right}
+  .chord-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .chord{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .chord .prog{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;letter-spacing:.02em;color:var(--red-text);line-height:1.3}
+  .chord h3{font-size:15px;margin-top:8px;line-height:1.45}
+  .chord p{font-size:13px;color:var(--muted);line-height:1.75;margin-top:7px}
+  .chord p b{color:var(--ink)}
+  .contour-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .contour{background:var(--surface-2);border-radius:14px;padding:16px}
+  .contour .shape{font-size:22px;line-height:1;color:var(--red-text);letter-spacing:.08em}
+  .contour h3{font-size:14.5px;margin-top:10px}
+  .contour p{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:6px}
+  .lyric-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .theme-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .theme-row:last-child{border-bottom:none}
+  .theme-row b{font-size:14px}
+  .theme-row p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+  .theme-pct{font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;white-space:nowrap}
+  .future{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .future .f-item{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px}
+  .future .f-item .fk{font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.65}
+  /* 对比度修复②：深色卡上的小标题改浅红调，深底上不再发暗（系统深色时卡片反转为浅底，不适用此规则） */
+  @media (prefers-color-scheme: light){.future .f-item .fk{color:#e79a95;opacity:1}}
+  .future .f-item h3{font-size:16px;line-height:1.45;margin-top:7px}
+  .future .f-item p{font-size:13px;line-height:1.75;margin-top:8px;opacity:.82}
+  .method-note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
+
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer strong{color:var(--ink)}
+
+  @media (max-width:760px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stage{grid-template-columns:1fr}
+    .stage-side{border-right:none;border-bottom:1px dashed var(--line);padding:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+    .lang-row{grid-template-columns:1fr}
+    .lang-detail{order:3}
+    .grid2,.emotion,.behavior,.melody-grid,.spec-grid,.chord-grid,.lyric-grid,.future{grid-template-columns:1fr}
+    .contour-grid{grid-template-columns:1fr 1fr}
+    .feat-row{grid-template-columns:1fr}
+    .feat-note{grid-column:auto}
+    .voice{grid-template-columns:1fr}
+    .arrow{justify-content:center;transform:rotate(90deg);padding:2px 0}
+    .sec-head{flex-direction:column}
+    .sec-head p{text-align:left;max-width:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .stack div{transition:none}
+  }
+  /* ===== repo additions (not in reference): form controls for JSON input & stage editor, styled with the reference tokens above ===== */
+  .btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 18px;border:1px solid var(--red);border-radius:999px;background:var(--red);color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+  .btn:hover{opacity:.88}
+  .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--red);opacity:1}
+  .btn:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
+  textarea{width:100%;min-height:120px;margin-top:12px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55}
+  textarea:focus,input:focus{outline:2px solid var(--red-text);outline-offset:1px}
+  input[type="text"],input[type="number"]{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px;font-family:inherit;width:100%}
+  input[type="file"]{font-size:13px;color:var(--muted)}
+  .rowflex{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .err{color:var(--red-text);font-size:13.5px;min-height:22px;margin-top:10px}
+  details summary{cursor:pointer;font-weight:700;font-size:14.5px;margin-top:16px}
+  .stage-edit-row{display:grid;grid-template-columns:1.4fr .7fr .7fr auto;gap:8px;margin:8px 0;align-items:center}
+  @media (max-width:760px){.stage-edit-row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="bgfx"></div>
 <div class="wrap">
-
-  <!-- 数据输入 -->
-  <section>
-    <div class="kicker">Data · 数据</div>
-    <h2>换成你自己的数据</h2>
-    <p class="sub">默认是仓库里的<strong>虚构示例数据</strong>（templates/input.example.json）。粘贴你自己的 JSON（格式相同：subject_name / source_platform / top_songs / liked_songs / recent_songs / playlists / notes，歌曲可带 year 或 added_year），或上传 .json 文件，报告会立刻重算。数据只在本机浏览器里处理，不上传。</p>
-    <div class="rowflex">
-      <input type="file" id="fileInput" accept=".json,application/json">
-      <button class="ghost small" id="resetBtn">恢复示例数据</button>
+  <header>
+    <div class="topbar"><div class="kicker">MUSIC TASTE REPORT · 音乐口味报告</div><button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">浅色版</button></div>
+    <h1>从一份歌单，<br>看懂一个人的<em>旋律口味</em></h1>
+    <p class="lede" id="heroMeta">—</p>
+    <div class="meta-line">
+      <span class="pill">听众<b id="pillSubject">—</b></span>
+      <span class="pill">数据来源<b id="pillPlatform">—</b></span>
+      <span class="pill">口径<b>播放量优先 · 收藏 ≠ 循环</b></span>
     </div>
-    <details style="margin-top:12px">
-      <summary>粘贴 JSON</summary>
-      <textarea id="jsonInput" placeholder='{"subject_name":"我","top_songs":[{"title":"歌名","artist":"歌手","plays":100,"year":2023}],"liked_songs":[],"recent_songs":[],"playlists":[],"notes":""}'></textarea>
-      <div class="rowflex"><button id="applyBtn">应用这份数据</button></div>
-    </details>
-    <div class="err" id="errBox"></div>
-  </section>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="kicker">Your Music Wrapped · 年度听歌报告</div>
-    <h1><span id="heroName">—</span> 的<br><span class="grad-text">音乐口味报告</span></h1>
-    <p class="sub" id="heroMeta" style="margin-top:10px">—</p>
-    <div class="bignums">
-      <div class="bignum"><b id="statSongs">0</b><span>收录歌曲（去重）</span></div>
-      <div class="bignum"><b id="statPlays">0</b><span>总播放（按榜单计）</span></div>
-      <div class="bignum"><b id="statArtist">—</b><span>最常听的歌手</span></div>
-      <div class="bignum"><b id="statLangs">—</b><span>主要语言</span></div>
+    <div class="stats" aria-label="概览">
+      <div class="stat accent"><div class="num"><span id="statPlays">0</span><small>次</small></div><div class="label">总播放<br>按曲目播放量汇总</div></div>
+      <div class="stat"><div class="num"><span id="statSongs">0</span><small>首</small></div><div class="label">收录歌曲<br>三榜合并去重</div></div>
+      <div class="stat"><div class="num"><span id="statPlaylists">0</span><small>个</small></div><div class="label">歌单<br>输入数据自带</div></div>
+      <div class="stat"><div class="num" style="font-size:22px;line-height:1.25"><span id="statArtist">—</span></div><div class="label">头部歌手<br>按播放权重计</div></div>
     </div>
-  </section>
+  </header>
 
-  <!-- Top -->
-  <section>
-    <div class="kicker">Top Songs · 循环榜</div>
-    <h2>你反复听的歌</h2>
-    <p class="sub">按播放次数排序。收藏 ≠ 循环：这里只认播放量。</p>
-    <ol class="top" id="topList"></ol>
-  </section>
-
-  <!-- 音频特征 -->
-  <section>
-    <div class="kicker">Audio Features · 音频特征</div>
-    <h2>声音的形状</h2>
-    <div id="featBars"></div>
-    <p class="note">定性映射，非实测：没有原始音频做 DSP 分析时，以上数值是依据曲目构成、语言与播放结构推断的区间映射，不能当测量数据引用。只有输入里带 measured_audio_features 时才是实测值。</p>
-  </section>
-
-  <!-- MUSIC -->
-  <section>
-    <div class="kicker">MUSIC Model · 偏好结构</div>
-    <h2>五因子画像（0–5）</h2>
-    <p class="sub">Rentfrow MUSIC 模型：Mellow / Unpretentious / Sophisticated / Intense / Contemporary。</p>
-    <div class="grid" id="musicGrid" style="margin-top:14px"></div>
-  </section>
-
-  <!-- 旋律 + 和弦 -->
-  <section>
-    <div class="kicker">Melody &amp; Chords · 旋律与和弦</div>
-    <h2>你上头的旋律类型</h2>
-    <div class="grid" id="melodyGrid" style="margin-top:12px"></div>
-    <h3 style="margin-top:22px">和弦进行套路</h3>
-    <div class="grid" id="chordGrid" style="margin-top:8px"></div>
-  </section>
-
-  <!-- 歌词主题 -->
-  <section>
-    <div class="kicker">Lyrics · 歌词主题</div>
-    <h2>歌里反复出现的主题</h2>
-    <div id="themeBars" style="margin-top:10px"></div>
-    <p class="note">主题权重按曲目标题/已知母题的启发式归类估算，仅供看趋势；收藏的歌和真正在循环的歌分开看，恋爱主题常见「收藏多、循环少」。</p>
-  </section>
-
-  <!-- 高级选项：年龄阶段 -->
-  <section id="stagePanel">
-    <div class="kicker">Advanced · 高级选项</div>
-    <h2>年龄阶段划分</h2>
-    <p class="sub">自己定义人生阶段（阶段名 + 起止年份），报告会按阶段重新切分：每阶段的歌曲数、头部歌手、主导旋律/框架标签都会重算。歌曲用 year 或 added_year 归段；两个都没有的歌归入「未标注年份」。改完即时生效，不用点保存。</p>
-    <div id="stageRows" style="margin-top:14px"></div>
-    <div class="rowflex">
-      <button class="small" id="addStageBtn">＋ 添加阶段</button>
-      <button class="ghost small" id="resetStagesBtn">恢复默认阶段</button>
-    </div>
+  <!-- STAGES / TIMELINE -->
+  <section aria-labelledby="timeline-h">
+    <div class="sec-head"><h2 id="timeline-h">年龄阶段时间轴</h2><p>高级选项：阶段可自定义（见本节下方编辑器），歌曲按 year / added_year 归段</p></div>
     <div class="timeline" id="stageTimeline"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:6px">高级选项 · 自定义阶段</h3>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7">改阶段名或起止年份即时重算；没有年份或落在所有阶段之外的歌，归入「未标注年份」。默认阶段：小学 2016–2019 / 初中 2020–2022 / 高中 2023–2025 / 大学 2026–2029。</p>
+      <div id="stageRows" style="margin-top:12px"></div>
+      <div class="rowflex">
+        <button class="btn" id="addStageBtn" type="button">＋ 添加阶段</button>
+        <button class="btn ghost" id="resetStagesBtn" type="button">恢复默认阶段</button>
+      </div>
+    </div>
   </section>
 
-  <!-- 结论 -->
-  <section>
-    <div class="kicker">Verdict · 结论与去向</div>
-    <h2 id="verdictTitle">—</h2>
-    <div id="tagCloud" style="margin:12px 0"></div>
-    <div class="grid" id="predictGrid"></div>
-    <p class="note">预测是基于近期数据的倾向外推，不是预言；样本越小置信度越低。完整方法版报告请用仓库里的 Muse 工作流生成。</p>
+  <!-- LANGUAGE -->
+  <section aria-labelledby="lang-h">
+    <div class="sec-head"><h2 id="lang-h">语言版图迁移</h2><p>按阶段汇总 · 权重 = 播放次数（无播放量按 1 计）</p></div>
+    <div class="card">
+      <div id="langRows"></div>
+      <div class="legend"><span><i style="background:var(--jp)"></i>日语</span><span><i style="background:var(--cn)"></i>中文</span><span><i style="background:var(--en)"></i>英语</span><span><i style="background:var(--kr)"></i>韩语</span><span><i style="background:var(--muted)"></i>其他</span><span style="color:var(--muted);font-size:12px">占比按当前输入数据计算，非估算</span></div>
+    </div>
   </section>
 
-  <footer>music-taste-report · 前端演示页 · 示例数据为虚构 · 音频特征为定性映射，非实测 · 只分析你自己的、或已获同意的数据</footer>
+  <!-- TOP10 + RESIDENT -->
+  <section aria-labelledby="top-h">
+    <div class="sec-head"><h2 id="top-h">总播放榜 &amp; 头部歌手</h2><p>按播放次数排序 · 只认播放量，不认收藏</p></div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:6px">总播放 Top 10</h3>
+        <ol class="top-list" id="topList"></ol>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7">收藏 ≠ 循环：只收藏没播放的歌会留在榜外。判断一个人的口味，看循环榜比看收藏夹准。</p>
+      </div>
+      <div>
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:12px">头部歌手 · 按播放权重 Top 3</h3>
+          <div class="resident" id="residentList"></div>
+          <div class="note-box"><b>读法：</b>头部歌手看的是播放权重，不是出现次数——一首歌循环 200 次，比 20 首歌各听 1 次更能说明口味。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MELODY -->
+  <section aria-labelledby="mel-h">
+    <div class="sec-head"><h2 id="mel-h">旋律细拆：反复听的 4 种旋律</h2><p>不看流派标签，只看旋律线本身怎么走——这是循环与否的真正开关</p></div>
+    <div class="melody-grid" id="melodyGrid"></div>
+    <div class="verdict"><b>一句话定性：</b>口味是<b>旋律 + 声线驱动</b>，不是流派驱动。歌词和热度打动不了循环，能反复听的，一定是旋律先对上胃口。</div>
+  </section>
+
+  <!-- AUDIO FEATURES -->
+  <section aria-labelledby="audio-h">
+    <div class="sec-head"><h2 id="audio-h">音频特征画像：用 Spotify 的尺子量</h2><p>Spotify 音频特征框架 · 定性映射，不是 DSP 实测（除非输入自带 measured_audio_features）</p></div>
+    <div class="card">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px"><span><i class="dot" style="background:var(--ink)"></i>早期（2022 及以前）</span><span><i class="dot" style="background:var(--red)"></i>近期（2023 起）</span><span>0 = 极低 · 1 = 极高</span></div>
+      <div id="featRows"></div>
+      <p class="method-note">定性映射说明：没有原始音频做 DSP 分析时，以上数值是依据曲目构成、语言与年份结构推断的区间映射，不能当测量数据引用。</p>
+    </div>
+  </section>
+
+  <!-- MUSIC + ORPHEA -->
+  <section aria-labelledby="psych-h">
+    <div class="sec-head"><h2 id="psych-h">心理学画像：MUSIC 五因子 × Orphea 四轴</h2><p>两套学术 / 行业框架交叉验证——结论应指向同一个人</p></div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="font-size:15px">MUSIC 五因子 · 音乐偏好人格模型</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7">Rentfrow 等人的五因子：分数越高，越是这个听众。</p>
+        <div style="margin-top:8px" id="musicRows"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px">Orphea 四轴 · 到底在听什么</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7">把一首歌拆成四轴打分，看注意力花在哪。</p>
+        <div style="margin-top:8px" id="orpheaRows"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHORDS -->
+  <section aria-labelledby="chord-h">
+    <div class="sec-head"><h2 id="chord-h">和弦进行：为什么会对某些歌上瘾</h2><p>不是玄学——是进行在反复给人“未完成感”</p></div>
+    <div class="chord-grid" id="chordGrid"></div>
+    <div class="verdict"><b>机制没变，包装会变：</b>把三和弦换成七和弦 / 九和弦 + 借用和弦，进行还是那两条的亲戚，只是色彩更暧昧、解决更拖延。</div>
+  </section>
+
+  <!-- CONTOUR + LYRICS -->
+  <section aria-labelledby="contour-h">
+    <div class="sec-head"><h2 id="contour-h">旋律轮廓 × 歌词主题</h2><p>旋律怎么画线，歌词在反复说什么——两边拼出完整口味</p></div>
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font-size:15px;margin-bottom:14px">四种旋律轮廓 · 循环的歌逃不出这四条线</h3>
+      <div class="contour-grid">
+        <div class="contour"><div class="shape" aria-hidden="true">─╱‾╲─</div><h3>拱形</h3><p>主歌平、副歌冲顶再回落——叙事型歌曲的主线形状。</p></div>
+        <div class="contour"><div class="shape" aria-hidden="true">⌒⌒⌒⌒</div><h3>细胞重复型</h3><p>2–4 个音反复变奏、洗脑推进，高密度曲目的签名。</p></div>
+        <div class="contour"><div class="shape" aria-hidden="true">‾╲__</div><h3>下行叹息型</h3><p>长音阶梯下行，像一声叹气落到底，抒情慢歌常见。</p></div>
+        <div class="contour"><div class="shape" aria-hidden="true">·∿·∿·</div><h3>Groove 小碎步型</h3><p>音程不超过三度，靠切分与滑音贴身走，R&amp;B / indie 的新宠。</p></div>
+      </div>
+    </div>
+    <div class="lyric-grid">
+      <div class="card">
+        <h3 style="font-size:15px">歌词主题分布 · 按循环权重估算</h3>
+        <div id="themeRows"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px">怎么读这张表</h3>
+        <p style="font-size:13.5px;line-height:1.85;margin-top:8px;color:var(--muted)">主题权重按曲目标题 / 已知母题的启发式归类估算，仅供看趋势。常见的一种分化是：<b style="color:var(--ink)">恋爱主题收藏多、循环少</b>——收进歌单吃灰的，往往不是旋律不过关，而是主题不对雷达。</p>
+        <div class="note-box"><b>交叉验证：</b>歌词主题要和音频特征、MUSIC 分数放在一起看，三边指向同一结论时才算数。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAJECTORY / VERDICT -->
+  <section aria-labelledby="future-h">
+    <div class="sec-head"><h2 id="future-h">音乐去向：接下来会往哪走</h2><p>基于近期数据的倾向外推，不是预言；样本越小置信度越低</p></div>
+    <div class="future" id="futureGrid"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:10px">一句话结论</h3>
+      <p style="font-size:14px;line-height:1.85" id="verdictText">—</p>
+      <div class="tags" id="tagCloud" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- DATA INPUT -->
+  <section aria-labelledby="data-h">
+    <div class="sec-head"><h2 id="data-h">换成你自己的数据</h2><p>默认是仓库里的虚构示例数据（templates/input.example.json），数据只在本机浏览器里处理，不上传</p></div>
+    <div class="card">
+      <p style="font-size:13.5px;line-height:1.75;color:var(--muted)">粘贴你自己的 JSON（格式相同：subject_name / source_platform / top_songs / liked_songs / recent_songs / playlists / notes，歌曲可带 year 或 added_year），或上传 .json 文件，报告会立刻重算。</p>
+      <div class="rowflex">
+        <input type="file" id="fileInput" accept=".json,application/json">
+        <button class="btn ghost" id="resetBtn" type="button">恢复示例数据</button>
+      </div>
+      <details>
+        <summary>粘贴 JSON</summary>
+        <textarea id="jsonInput" placeholder='{"subject_name":"我","top_songs":[{"title":"歌名","artist":"歌手","plays":100,"year":2023}],"liked_songs":[],"recent_songs":[],"playlists":[],"notes":""}'></textarea>
+        <div class="rowflex"><button class="btn" id="applyBtn" type="button">应用这份数据</button></div>
+      </details>
+      <div class="err" id="errBox"></div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>数据说明：</strong>本页是 music-taste-report 工作流的前端演示，默认数据为虚构示例（Lin Xiao），不含任何真实听众的记录。音频特征与主题权重为定性映射 / 启发式估算，非 DSP 实测；只分析你自己的、或已获同意的数据。完整方法版报告请用仓库里的 Muse 工作流生成。
+  </footer>
 </div>
 <script>
 "use strict";
@@ -214,17 +467,26 @@ var DEFAULT_STAGES = [
 ];
 
 var MELODY_TYPES = [
-  {name:"日系小调叙事型", desc:"主歌低回、半音下行，副歌大跳上行再长音下落；钢琴/吉他摇滚打底，压着唱而不是嚎出来。"},
-  {name:"Vocaloid 高密度碎拍型", desc:"音节极密、几乎没气口，小音程重复 + 快速跳进，断奏和切分多，像弹跳的说话。"},
-  {name:"古风五声音阶回旋型", desc:"宫调式 1-2-3-5-6，旋律绕中心音回转，带拖腔与转音；常见于早期国创/古风曲目。"},
-  {name:"R&B / indie 松弛律动型", desc:"不追求大副歌，旋律幅度小，靠切分、倚音、假声滑音贴着 groove 走，留白多，像哼唱。"}
+  {name:"日系小调叙事型", kicker:"类型 1", feats:["<b>主歌压着唱：</b>低音区、半音下行，音高起伏小，像在说话——先把情绪按住。","<b>副歌突然打开：</b>大跳上行后接长音下落，落差就是记忆点。","<b>和声走小调：</b>钢琴 / 吉他摇滚打底，压着唱而不是嚎出来。"]},
+  {name:"Vocaloid 高密度碎拍型", kicker:"类型 2", feats:["<b>音节极密：</b>几乎没有气口，一句接一句往前赶。","<b>小音程重复 + 快速跳进：</b>旋律像弹跳的说话，断奏、切分很多。","<b>信息量过载：</b>带一点神经质的推进感。"]},
+  {name:"古风五声音阶回旋型", kicker:"类型 3", feats:["<b>宫调式五声音阶：</b>1–2–3–5–6，旋律绕着中心音回转。","<b>拖腔与转音：</b>句尾的婉转是这类歌的签名。","<b>回旋感强：</b>不靠大跳，靠绕回中心音制造记忆点。"]},
+  {name:"R&B / indie 松弛律动型", kicker:"类型 4", feats:["<b>不追求大副歌：</b>旋律幅度明显变小。","<b>靠律动贴身走：</b>切分、倚音、假声滑音贴着 groove，大量七和弦。","<b>留白变多：</b>像哼唱而不是演唱。"]}
 ];
 var CHORDS = [
-  {name:"王道进行 IV–V–iii–vi", desc:"日系苦甜上扬的指纹：主音 I 永远不真正落地，每圈落回小调 vi，所以「没解决、想再听一遍」。"},
-  {name:"小室进行 vi–IV–V–I", desc:"小调开头、大调解决，悲伤 → 明亮的弧线；循环感强，是很多 J-Pop / 歌い手曲目的骨架。"},
-  {name:"Axis I–V–vi–IV", desc:"欧美流行最常用：先落地再下沉。明亮顺耳，但对偏爱「未解决感」的听众通常没前两条上头。"}
+  {prog:"IV – V – iii – vi", name:"王道进行 · 苦甜上扬", desc:"J-pop 的国民进行。一路往上推，最后不落回主音 I，而是落回小调的 vi——<b>每转一圈都“没解决”</b>，听感就是想再听一遍。"},
+  {prog:"VI – IV – V – I", name:"小室进行 · 悲伤 → 明亮的弧线", desc:"以小调色彩开场，再被大调解决拽亮。对应<b>“丧词 × 亮旋律”</b>：歌词往下沉，和声把人往上捞。"},
+  {prog:"I – V – vi – IV", name:"Axis 进行 · 先落地再下沉", desc:"欧美流行的万能进行：<b>先落地、再下沉</b>，一圈就“说完了”。顺耳，但少了悬而未决的钩子。"}
+];
+var FEAT_DEFS = [
+  {key:"valence", en:"Valence", zh:"情绪明亮度", note:"偏低—中意味着底色是苦甜，不是纯甜的“阳光快乐歌”。"},
+  {key:"energy", en:"Energy", zh:"强度 / 冲击感", note:"高密度、快速度的曲目会把这一项拉高；R&B 期通常回落——劲从速度换成了律动。"},
+  {key:"danceability", en:"Danceability", zh:"律动 / 可舞性", note:"少数会一路上升的指标，是判断去向最明确的信号之一。"},
+  {key:"tempo", en:"Tempo", zh:"速度感", note:"与 Energy 常同步下行；中慢速坐稳主场通常不是过渡，是迁移完成。"},
+  {key:"speechiness", en:"Speechiness", zh:"说话 / 说唱占比", note:"贴地是常态：碎拍再密也是“唱出来的说话”，不是说唱。"},
+  {key:"acousticness", en:"Acousticness", zh:"原声度", note:"偏低说明爱的是制作感：电子、乐队、精细编曲，而不是纯弹唱。"}
 ];
 var LANG_NAME = {ja:"日语", zh:"中文", en:"英语", ko:"韩语", other:"其他"};
+var LANG_VAR = {ja:"--jp", zh:"--cn", en:"--en", ko:"--kr", other:"--muted"};
 
 var state = { data: DEMO, stages: DEFAULT_STAGES.map(function(s){return {name:s.name,start:s.start,end:s.end};}) };
 
@@ -232,6 +494,7 @@ var state = { data: DEMO, stages: DEFAULT_STAGES.map(function(s){return {name:s.
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function hashStr(s){ var h=0; for(var i=0;i<s.length;i++){ h=((h<<5)-h+s.charCodeAt(i))|0; } return Math.abs(h); }
+function clamp(v){ return Math.max(0.05, Math.min(0.95, v)); }
 function songYear(s){ var y = (s && (s.year!=null ? s.year : s.added_year)); y = parseInt(y,10); return isFinite(y) ? y : null; }
 function normSong(raw, source){
   if (typeof raw === "string"){
@@ -253,9 +516,10 @@ function allSongs(data){
   });
   return out;
 }
+function weight(s){ return Math.max(1, s.plays); }
 function topArtists(songs, n){
   var cnt = {};
-  songs.forEach(function(s){ cnt[s.artist] = (cnt[s.artist]||0) + Math.max(1, s.plays); });
+  songs.forEach(function(s){ cnt[s.artist] = (cnt[s.artist]||0) + weight(s); });
   return Object.keys(cnt).map(function(a){return {artist:a, w:cnt[a]};}).sort(function(a,b){return b.w-a.w;}).slice(0,n||3);
 }
 function inferMelody(s){
@@ -265,140 +529,252 @@ function inferMelody(s){
   return MELODY_TYPES[hashStr(s.title)%MELODY_TYPES.length].name;
 }
 function dominant(list, fallback){ if(!list.length) return fallback||"—"; var c={},best=list[0],bw=0; list.forEach(function(x){c[x]=(c[x]||0)+1; if(c[x]>bw){bw=c[x];best=x;}}); return best; }
+function langShares(list){
+  var tot = list.reduce(function(a,s){return a+weight(s);},0), by = {};
+  list.forEach(function(s){ by[s.language] = (by[s.language]||0) + weight(s); });
+  return Object.keys(by).map(function(l){ return {lang:l, pct: tot ? Math.round(by[l]/tot*100) : 0}; })
+    .filter(function(x){return x.pct>0;}).sort(function(a,b){return b.pct-a.pct;});
+}
+function stackHTML(list){
+  var shares = langShares(list);
+  var segs = shares.map(function(x){
+    return '<div style="width:'+x.pct+'%;background:var('+LANG_VAR[x.lang]+')">'+(x.pct>=14 ? esc(LANG_NAME[x.lang]||x.lang)+" "+x.pct+"%" : "")+'</div>';
+  }).join("");
+  var legend = shares.map(function(x){
+    return '<span><i class="dot" style="background:var('+LANG_VAR[x.lang]+')"></i>'+esc(LANG_NAME[x.lang]||x.lang)+" "+x.pct+'%</span>';
+  }).join("");
+  return {segs:segs, legend:legend, shares:shares};
+}
 
 /* ===== 启发式画像（定性映射） ===== */
+function featsFor(songs){
+  var n = Math.max(1, songs.length);
+  var ja = songs.filter(function(s){return s.language==="ja";}).length / n;
+  var en = songs.filter(function(s){return s.language==="en";}).length / n;
+  var recent = songs.filter(function(s){return s.year && s.year>=2024;}).length / n;
+  return {
+    valence: clamp(0.38 + en*0.12 - ja*0.05),
+    energy: clamp(0.55 + ja*0.25 - recent*0.12),
+    danceability: clamp(0.42 + recent*0.28),
+    tempo: clamp(0.58 + ja*0.18 - recent*0.15),
+    acousticness: clamp(0.30 - ja*0.08),
+    speechiness: 0.12
+  };
+}
 function buildProfile(songs){
   var totalPlays = songs.reduce(function(a,s){return a+s.plays;},0);
-  var ja = songs.filter(function(s){return s.language==="ja";}).length / Math.max(1,songs.length);
-  var en = songs.filter(function(s){return s.language==="en";}).length / Math.max(1,songs.length);
-  var recent = songs.filter(function(s){return s.year && s.year>=2024;}).length / Math.max(1,songs.length);
-  function clamp(v){ return Math.max(0.05, Math.min(0.95, v)); }
-  var feats = [
-    {k:"valence 情绪正负", v: clamp(0.38 + en*0.12 - ja*0.05)},
-    {k:"energy 强度", v: clamp(0.55 + ja*0.25 - recent*0.12)},
-    {k:"danceability 律动", v: clamp(0.42 + recent*0.28)},
-    {k:"tempo 速度感", v: clamp(0.58 + ja*0.18 - recent*0.15)},
-    {k:"acousticness 原声度", v: clamp(0.30 - ja*0.08)},
-    {k:"speechiness 说话比例", v: 0.12}
-  ];
+  var n = Math.max(1, songs.length);
+  var ja = songs.filter(function(s){return s.language==="ja";}).length / n;
+  var en = songs.filter(function(s){return s.language==="en";}).length / n;
+  var recent = songs.filter(function(s){return s.year && s.year>=2024;}).length / n;
+  function r5(v){ return Math.round(clamp(v)*5*10)/10; }
   var music = [
-    {k:"Mellow 柔和", v: Math.round(clamp(0.45+recent*0.4)*5*10)/10, d:"近年 R&B / indie 占比越高越高"},
-    {k:"Unpretentious 朴素", v: Math.round(clamp(0.30-en*0.05)*5*10)/10, d:"对朴素唱作 / 大情歌通常留存最低"},
-    {k:"Sophisticated 复杂", v: Math.round(clamp(0.55+ja*0.35)*5*10)/10, d:"结构与和声复杂度驱动的偏好"},
-    {k:"Intense 强烈", v: Math.round(clamp(0.50+ja*0.30-recent*0.15)*5*10)/10, d:"高密度、高速度曲目带来的强度"},
-    {k:"Contemporary 当代", v: Math.round(clamp(0.45+recent*0.4)*5*10)/10, d:"节奏型、当下流行的声音"}
+    {en:"Sophisticated", zh:"复杂 / 精致", v: r5(0.55+ja*0.35)},
+    {en:"Contemporary", zh:"当代 / 电子流行", v: r5(0.45+recent*0.4)},
+    {en:"Mellow", zh:"柔和 / 松弛", v: r5(0.45+recent*0.4)},
+    {en:"Intense", zh:"强烈 / 叛逆", v: r5(0.50+ja*0.30-recent*0.15)},
+    {en:"Unpretentious", zh:"朴素 / 不装", v: r5(0.30-en*0.05)}
+  ];
+  var orphea = [
+    {en:"Structure", zh:"结构 / 旋律走向", v: r5(0.58+ja*0.3)},
+    {en:"Emotion", zh:"情绪弧线", v: r5(0.55+ja*0.15)},
+    {en:"Beat", zh:"节奏 / 律动", v: r5(0.42+recent*0.35)},
+    {en:"Lyrics", zh:"歌词文本", v: r5(0.35)}
   ];
   var themes = [
-    {k:"自我 / 成长叙事", v: clamp(0.55+ja*0.2)},
-    {k:"季节与意象（夏·海·花火）", v: clamp(0.45+ja*0.15)},
-    {k:"生死与存在", v: clamp(0.40+ja*0.2)},
-    {k:"城市与夜行", v: clamp(0.35+en*0.2)},
-    {k:"恋爱", v: clamp(0.30)}
+    {k:"自我 / 成长叙事", v: clamp(0.55+ja*0.2), d:"对准“我和世界的关系”，不是具体某段关系"},
+    {k:"季节与意象（夏 · 海 · 花火）", v: clamp(0.45+ja*0.15), d:"青春感的载体，不是风景歌"},
+    {k:"生死与存在", v: clamp(0.40+ja*0.2), d:"宏大又私人的命题，循环率通常不低"},
+    {k:"城市与夜行", v: clamp(0.35+en*0.2), d:"夜、车站、电车——移动中的独处感"},
+    {k:"恋爱", v: clamp(0.30), d:"常见分化：收藏多、循环少"}
   ];
-  return {feats:feats, music:music, themes:themes, totalPlays:totalPlays};
+  return {totalPlays:totalPlays, music:music, orphea:orphea, themes:themes};
+}
+
+/* ===== 阶段切分 ===== */
+function stageOf(year){
+  if (year==null) return -1;
+  for (var i=0;i<state.stages.length;i++){ var s=state.stages[i]; if (year>=s.start && year<=s.end) return i; }
+  return -1;
+}
+function bucketsFor(songs){
+  var buckets = state.stages.map(function(){ return []; });
+  var unknown = [];
+  songs.forEach(function(song){
+    var idx = stageOf(song.year);
+    if (idx<0) unknown.push(song); else buckets[idx].push(song);
+  });
+  return {buckets:buckets, unknown:unknown};
 }
 
 /* ===== 渲染 ===== */
-function barRow(item, alt){
-  var pct = Math.round(item.v<=1 ? item.v*100 : item.v/5*100);
-  return '<div class="bar-row"><span>'+esc(item.k)+'</span><div class="bar'+(alt?" alt":"")+'"><i style="width:'+pct+'%"></i></div><span>'+(item.v<=1? item.v.toFixed(2) : item.v.toFixed(1))+'</span></div>';
-}
 function render(){
   var data = state.data, songs = allSongs(data), prof = buildProfile(songs);
   var sorted = songs.slice().sort(function(a,b){return b.plays-a.plays;});
+  var maxPlays = sorted.length ? sorted[0].plays : 0;
   var topA = topArtists(songs,1)[0];
-  var langs = {}; songs.forEach(function(s){ langs[s.language]=(langs[s.language]||0)+1; });
-  var mainLang = Object.keys(langs).sort(function(a,b){return langs[b]-langs[a];}).slice(0,2).map(function(l){return LANG_NAME[l]||l;}).join(" / ") || "—";
+  var bk = bucketsFor(songs);
 
-  $("heroName").textContent = data.subject_name || "这位听众";
-  $("heroMeta").textContent = "数据来源：" + (data.source_platform||"manual") + (data.notes ? " · " + data.notes : "");
+  $("heroMeta").innerHTML = "这是 <strong>"+esc(data.subject_name||"这位听众")+"</strong> 的听歌轨迹（示例数据）：声音优先、旋律优先。收藏会换代，歌单会出清，留下来的才是口味。";
+  $("pillSubject").textContent = data.subject_name || "—";
+  $("pillPlatform").textContent = data.source_platform || "manual";
   $("statSongs").textContent = songs.length;
   $("statPlays").textContent = prof.totalPlays;
+  $("statPlaylists").textContent = (data.playlists||[]).length;
   $("statArtist").textContent = topA ? topA.artist : "—";
-  $("statLangs").textContent = mainLang;
 
+  /* 阶段时间线（参考 .stage 组件） */
+  function stageArticle(yearLabel, phase, ageText, list){
+    var plays = list.reduce(function(a,s){return a+s.plays;},0);
+    var pct = prof.totalPlays ? Math.round(plays/prof.totalPlays*100) : 0;
+    var artists = topArtists(list,3);
+    var melody = list.length ? dominant(list.map(inferMelody)) : "—";
+    var st = stackHTML(list);
+    var tags = artists.map(function(a,i){ return '<span class="tag'+(i===0?" hot":"")+'">'+esc(a.artist)+'</span>'; }).join("") || '<span class="tag">暂无</span>';
+    var desc = list.length
+      ? "本阶段收录 <strong>"+list.length+" 首</strong>，播放 <strong>"+plays+" 次</strong>（占总播放 "+pct+"%）。头部歌手 <strong>"+esc(artists.map(function(a){return a.artist;}).join("、")||"—")+"</strong>，主导旋律是<strong>"+esc(melody)+"</strong>。"
+      : "这一阶段暂无带年份的歌曲——把数据里的 year / added_year 补上，这里就会亮起来。";
+    /* mini-bar 用与 .stack 相同的语言色变量（--jp/--cn/--en/--kr/--muted） */
+    var bar = list.length ? '<div class="mini-bar"><div class="mini-bar-track">'+ sharesSpans(list) +'</div><div class="mini-legend">'+st.legend+'</div></div>' : "";
+    return '<article class="stage"><div class="stage-side"><div class="stage-year">'+esc(yearLabel)+'</div><div class="stage-phase">'+esc(phase)+'</div><div class="stage-age">'+esc(ageText)+'</div></div>'
+      + '<div><h3>'+(list.length ? esc((artists[0]||{}).artist||"")+" · "+esc(melody) : "暂无数据")+'</h3>'
+      + '<p class="stage-desc">'+desc+'</p><div class="tags">'+tags+'</div>'+bar+'</div></article>';
+  }
+  function sharesSpans(list){
+    return langShares(list).map(function(x){
+      return '<span style="width:'+x.pct+'%;background:var('+LANG_VAR[x.lang]+')"></span>';
+    }).join("");
+  }
+  var tl = bk.buckets.map(function(list,i){
+    var s = state.stages[i];
+    return stageArticle(s.start+"–"+s.end, s.name||"未命名阶段", list.length+" 首 · "+list.reduce(function(a,x){return a+x.plays;},0)+" 次播放", list);
+  }).join("");
+  tl += stageArticle("—", "未标注年份", bk.unknown.length+" 首 · 无 year / added_year", bk.unknown);
+  $("stageTimeline").innerHTML = tl;
+
+  /* 语言版图（参考 .lang-row + .stack 组件） */
+  function langRow(yearLabel, sub, list){
+    if (!list.length) return "";
+    var st = stackHTML(list);
+    var top = st.shares[0];
+    return '<div class="lang-row"><div class="lang-year">'+esc(yearLabel)+'<span>'+esc(sub)+'</span></div>'
+      + '<div class="stack" role="img" aria-label="'+esc(yearLabel)+" "+esc(st.shares.map(function(x){return (LANG_NAME[x.lang]||x.lang)+" "+x.pct+"%";}).join("，"))+'">'+st.segs+'</div>'
+      + '<div class="lang-detail">主导语言：'+esc(top ? (LANG_NAME[top.lang]||top.lang)+" "+top.pct+"%" : "—")+" · 共 "+list.length+' 首</div></div>';
+  }
+  var lr = bk.buckets.map(function(list,i){ var s=state.stages[i]; return langRow(s.start+"–"+s.end, s.name||"", list); }).join("");
+  lr += langRow("未标注", "无年份", bk.unknown);
+  $("langRows").innerHTML = lr || '<p style="font-size:13px;color:var(--muted)">暂无数据</p>';
+
+  /* Top 10（参考 .top-list 组件） */
   $("topList").innerHTML = sorted.slice(0,10).map(function(s,i){
-    return '<li><span class="rank">'+(i+1)+'</span><span><strong>'+esc(s.title)+'</strong><br><span class="sub">'+esc(s.artist)+(s.year? " · "+s.year : "")+'</span></span><span class="plays">'+(s.plays? s.plays+" 次" : "收藏")+'</span></li>';
-  }).join("") || '<li class="sub">暂无数据</li>';
+    var pct = maxPlays ? Math.round(s.plays/maxPlays*100) : 0;
+    var bar = (i<3 && s.plays) ? '<div class="bar-under"><i style="width:'+pct+'%"></i></div>' : "";
+    return '<li'+(i<3?' class="top'+(i+1)+'"':"")+'><span class="rank">'+(i+1)+'</span><div><div class="song">'+esc(s.title)+'</div><div class="artist">'+esc(s.artist)+(s.year? " · "+s.year : "")+'</div>'+bar+'</div>'
+      + '<span class="plays">'+(s.plays? s.plays+'<small> 次</small>' : "收藏")+'</span></li>';
+  }).join("") || '<li><div class="song">暂无数据</div></li>';
 
-  $("featBars").innerHTML = prof.feats.map(function(f){return barRow(f,false);}).join("");
-  $("musicGrid").innerHTML = prof.music.map(function(m){
-    return '<div class="card"><div class="score">'+m.v.toFixed(1)+' <span style="font-size:13px;color:var(--muted)">/ 5</span></div><h3>'+esc(m.k)+'</h3><p class="sub">'+esc(m.d)+'</p></div>';
+  /* 头部歌手（参考 .resident 组件） */
+  var totW = songs.reduce(function(a,s){return a+weight(s);},0);
+  $("residentList").innerHTML = topArtists(songs,3).map(function(a){
+    var cnt = songs.filter(function(s){return s.artist===a.artist;}).length;
+    return '<div class="res-item"><span class="avatar">'+esc(a.artist.charAt(0)||"?")+'</span><div><b>'+esc(a.artist)+'</b><p>'+cnt+' 首 · 播放权重 '+a.w+'（占 '+(totW?Math.round(a.w/totW*100):0)+'%）</p></div></div>';
+  }).join("") || '<p style="font-size:13px;color:var(--muted)">暂无数据</p>';
+
+  /* 旋律四型（参考 .mel-card 组件） */
+  var counts = MELODY_TYPES.map(function(m){ return songs.filter(function(s){return inferMelody(s)===m.name;}).length; });
+  var maxCnt = Math.max.apply(null, counts.concat([0]));
+  $("melodyGrid").innerHTML = MELODY_TYPES.map(function(m,i){
+    var reps = songs.filter(function(s){return inferMelody(s)===m.name;}).slice(0,3);
+    var rep = reps.length ? "代表：<b>"+reps.map(function(s){return esc(s.artist)+"《"+esc(s.title)+"》";}).join("、")+"</b>" : "本歌单暂无此型代表曲目";
+    var status = counts[i]===0 ? "暂无代表" : (counts[i]===maxCnt ? "本歌单最多 · 约 "+counts[i]+" 首" : "约 "+counts[i]+" 首");
+    return '<article class="mel-card"><div class="mel-top"><span class="mel-kicker">'+esc(m.kicker)+'</span><span class="mel-status'+(counts[i]===maxCnt&&counts[i]>0?" live":"")+'">'+esc(status)+'</span></div>'
+      + '<h3>'+esc(m.name)+'</h3><p class="mel-rep">'+rep+'</p><ul class="mel-feats">'
+      + m.feats.map(function(f){ return "<li><span>"+f+"</span></li>"; }).join("") + "</ul></article>";
   }).join("");
-  $("melodyGrid").innerHTML = MELODY_TYPES.map(function(m){
-    var cnt = songs.filter(function(s){return inferMelody(s)===m.name;}).length;
-    return '<div class="card"><h3>'+esc(m.name)+'</h3><p class="sub">'+esc(m.desc)+'</p><p class="pill">曲目中约 '+cnt+' 首</p></div>';
+
+  /* 音频特征（参考 .feat-row 双 meter 组件） */
+  var early = songs.filter(function(s){return s.year && s.year<=2022;});
+  var recentS = songs.filter(function(s){return s.year && s.year>=2023;});
+  var fE = featsFor(early.length?early:songs), fR = featsFor(recentS.length?recentS:songs);
+  $("featRows").innerHTML = FEAT_DEFS.map(function(d){
+    var a = fE[d.key], b = fR[d.key];
+    return '<div class="feat-row"><div class="feat-name">'+d.en+'<span>'+d.zh+'</span></div>'
+      + '<div><div class="meter-lab"><span>早期</span><span>'+a.toFixed(2)+'</span></div><div class="meter alt"><i style="width:'+Math.round(a*100)+'%"></i></div></div>'
+      + '<div><div class="meter-lab"><span>近期</span><span>'+b.toFixed(2)+'</span></div><div class="meter"><i style="width:'+Math.round(b*100)+'%"></i></div></div>'
+      + '<p class="feat-note">'+d.note+'</p></div>';
   }).join("");
+
+  /* MUSIC × Orphea（参考 .score-row 组件） */
+  function scoreRows(arr){
+    return arr.map(function(m){
+      return '<div class="score-row"><div class="sn">'+m.en+'<span>'+m.zh+'</span></div><div class="meter"><i style="width:'+Math.round(m.v/5*100)+'%"></i></div><div class="sv">'+m.v.toFixed(1)+'</div></div>';
+    }).join("");
+  }
+  $("musicRows").innerHTML = scoreRows(prof.music.slice().sort(function(a,b){return b.v-a.v;}));
+  $("orpheaRows").innerHTML = scoreRows(prof.orphea);
+
+  /* 和弦（参考 .chord 组件） */
   $("chordGrid").innerHTML = CHORDS.map(function(c){
-    return '<div class="card"><h3>'+esc(c.name)+'</h3><p class="sub">'+esc(c.desc)+'</p></div>';
+    return '<article class="chord"><div class="prog">'+esc(c.prog)+'</div><h3>'+esc(c.name)+'</h3><p>'+c.desc+'</p></article>';
   }).join("");
-  $("themeBars").innerHTML = prof.themes.map(function(t){return barRow(t,true);}).join("");
 
-  /* 结论 */
-  var tags = [];
-  if (topA) tags.push("头部歌手：" + topA.artist);
-  tags.push("主导旋律：" + dominant(songs.map(inferMelody)));
-  tags.push("主语言：" + mainLang);
-  prof.music.slice().sort(function(a,b){return b.v-a.v;}).slice(0,2).forEach(function(m){ tags.push(m.k+" "+m.v.toFixed(1)); });
-  $("verdictTitle").innerHTML = '旋律 + 声线驱动，<span class="grad-text">不是流派驱动</span>';
-  $("tagCloud").innerHTML = tags.map(function(t){return '<span class="pill">'+esc(t)+'</span>';}).join("");
-  $("predictGrid").innerHTML = [
-    {t:"律动继续变重", d:"近期曲目里 R&B / indie 的 groove 型旋律占比上升，danceability 预计继续抬高，速度感下降。"},
-    {t:"高密度型不会消失", d:"Vocaloid / 歌い手式碎拍旋律是底层口味，新曲减少时老歌循环会回补。"},
-    {t:"收藏与循环继续分化", d:"华语与恋爱主题大概率仍是「收藏多、循环少」，真正进循环榜的仍由旋律决定。"}
-  ].map(function(p){return '<div class="card"><h3>'+esc(p.t)+'</h3><p class="sub">'+esc(p.d)+'</p></div>';}).join("");
+  /* 歌词主题（参考 .theme-row 组件） */
+  $("themeRows").innerHTML = prof.themes.map(function(t){
+    return '<div class="theme-row"><div><b>'+esc(t.k)+'</b><p>'+esc(t.d)+'</p></div><span class="theme-pct">'+Math.round(t.v*100)+'%</span></div>';
+  }).join("");
 
-  renderStages(songs);
+  /* 去向（参考 .future 组件） */
+  var preds = [
+    {fk:"去向 1 · 已在发生", t:"继续降速，律动接管旋律的一半工作", d:"近期曲目里 R&B / indie 的 groove 型旋律占比上升，danceability 预计继续抬高，速度感下降。"},
+    {fk:"去向 2 · 结构性迁移", t:"高密度型不会消失", d:"Vocaloid / 歌い手式碎拍旋律是底层口味，新曲减少时老歌循环会回补。"},
+    {fk:"去向 3 · 不会变的底线", t:"收藏与循环继续分化", d:"华语与恋爱主题大概率仍是「收藏多、循环少」，真正进循环榜的仍由旋律决定。"}
+  ];
+  $("futureGrid").innerHTML = preds.map(function(p){
+    return '<div class="f-item"><div class="fk">'+esc(p.fk)+'</div><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p></div>';
+  }).join("");
+  var mainLang = dominant(songs.map(function(s){return LANG_NAME[s.language]||s.language;}));
+  $("verdictText").innerHTML = "这位听众的口味是<b>旋律 + 声线驱动</b>：主导旋律是<b>"+esc(dominant(songs.map(inferMelody)))+"</b>，头部歌手 <b>"+esc(topA?topA.artist:"—")+"</b>，主语言 <b>"+esc(mainLang)+"</b>。变的是速度与律动，不变的是旋律与声线标准。";
+  $("tagCloud").innerHTML = [
+    "主导旋律：" + dominant(songs.map(inferMelody)),
+    "头部歌手：" + (topA?topA.artist:"—"),
+    "主语言：" + mainLang
+  ].concat(prof.music.slice().sort(function(a,b){return b.v-a.v;}).slice(0,2).map(function(m){return m.en+" "+m.v.toFixed(1);}))
+   .map(function(t,i){ return '<span class="tag'+(i===0?" hot":"")+'">'+esc(t)+'</span>'; }).join("");
 }
 
-/* ===== 年龄阶段（高级选项） ===== */
+/* ===== 年龄阶段编辑器（高级选项） ===== */
 function renderStageRows(){
   $("stageRows").innerHTML = state.stages.map(function(s,i){
-    return '<div class="stage-row">'
+    return '<div class="stage-edit-row">'
       + '<input type="text" data-i="'+i+'" data-f="name" value="'+esc(s.name)+'" aria-label="阶段名">'
       + '<input type="number" data-i="'+i+'" data-f="start" value="'+s.start+'" aria-label="起始年">'
       + '<input type="number" data-i="'+i+'" data-f="end" value="'+s.end+'" aria-label="结束年">'
-      + '<button class="ghost small del" data-del="'+i+'">删除</button></div>';
+      + '<button class="btn ghost" data-del="'+i+'" type="button">删除</button></div>';
   }).join("");
   $("stageRows").querySelectorAll("input").forEach(function(inp){
     inp.addEventListener("input", function(){
       var i = Number(inp.getAttribute("data-i")), f = inp.getAttribute("data-f");
       state.stages[i][f] = (f==="name") ? inp.value : parseInt(inp.value,10);
-      renderStages(allSongs(state.data));
+      render();
     });
   });
   $("stageRows").querySelectorAll("[data-del]").forEach(function(btn){
     btn.addEventListener("click", function(){
       state.stages.splice(Number(btn.getAttribute("data-del")),1);
-      renderStageRows(); renderStages(allSongs(state.data));
+      renderStageRows(); render();
     });
   });
 }
-function stageOf(year){
-  if (year==null) return null;
-  for (var i=0;i<state.stages.length;i++){ var s=state.stages[i]; if (year>=s.start && year<=s.end) return s; }
-  return null;
-}
-function renderStages(songs){
-  var buckets = state.stages.map(function(s){ return {stage:s, songs:[]}; });
-  var unknown = [];
-  songs.forEach(function(song){
-    var st = stageOf(song.year);
-    if (!st) { unknown.push(song); return; }
-    for (var i=0;i<buckets.length;i++){ if (buckets[i].stage===st){ buckets[i].songs.push(song); break; } }
-  });
-  function block(name, range, list){
-    var plays = list.reduce(function(a,s){return a+s.plays;},0);
-    var artists = topArtists(list,3).map(function(a){return a.artist;}).join("、") || "—";
-    var melody = list.length ? dominant(list.map(inferMelody)) : "—";
-    return '<div class="tl-item"><div class="tl-dot"></div><div class="tl-body">'
-      + '<h3>'+esc(name)+' <span class="sub">'+esc(range)+'</span></h3>'
-      + '<p class="sub">歌曲 '+list.length+' 首 · 播放 '+plays+' 次<br>头部歌手：'+esc(artists)+'<br>主导旋律：'+esc(melody)+'</p></div></div>';
-  }
-  var html = buckets.map(function(b){ return block(b.stage.name||"未命名阶段", b.stage.start+"–"+b.stage.end, b.songs); }).join("");
-  html += block("未标注年份", "无 year / added_year", unknown);
-  $("stageTimeline").innerHTML = html;
-}
+$("addStageBtn").addEventListener("click", function(){
+  var last = state.stages[state.stages.length-1];
+  var start = last ? Number(last.end)+1 : 2020;
+  state.stages.push({name:"新阶段", start:start, end:start+2});
+  renderStageRows(); render();
+});
+$("resetStagesBtn").addEventListener("click", function(){
+  state.stages = DEFAULT_STAGES.map(function(s){return {name:s.name,start:s.start,end:s.end};});
+  renderStageRows(); render();
+});
 
 /* ===== 数据输入 ===== */
 function setData(json, label){
@@ -417,16 +793,24 @@ $("fileInput").addEventListener("change", function(ev){
   r.onload = function(){ setData(String(r.result), "已载入文件：" + f.name); };
   r.readAsText(f);
 });
-$("addStageBtn").addEventListener("click", function(){
-  var last = state.stages[state.stages.length-1];
-  var start = last ? Number(last.end)+1 : 2020;
-  state.stages.push({name:"新阶段", start:start, end:start+2});
-  renderStageRows(); renderStages(allSongs(state.data));
-});
-$("resetStagesBtn").addEventListener("click", function(){
-  state.stages = DEFAULT_STAGES.map(function(s){return {name:s.name,start:s.start,end:s.end};});
-  renderStageRows(); renderStages(allSongs(state.data));
-});
+
+/* ===== 主题切换：原版 / 浅色版（仓库版用 data-palette，避免与嵌入壳的 data-theme 冲突；仅内存状态） ===== */
+(function(){
+  var btn = $("themeToggle");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    var root = document.documentElement;
+    if (root.getAttribute("data-palette")==="light"){
+      root.removeAttribute("data-palette");
+      btn.textContent = "浅色版";
+      btn.setAttribute("aria-pressed","false");
+    } else {
+      root.setAttribute("data-palette","light");
+      btn.textContent = "原版";
+      btn.setAttribute("aria-pressed","true");
+    }
+  });
+})();
 
 renderStageRows();
 render();
